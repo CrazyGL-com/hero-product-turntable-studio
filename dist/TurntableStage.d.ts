@@ -1,0 +1,52 @@
+import * as React from 'react';
+type ProductSide = 'left' | 'right' | 'center';
+interface StageProps {
+    rootRef: React.RefObject<HTMLElement | null>;
+    size: {
+        width: number;
+        height: number;
+        dpr: number;
+    };
+    input: {
+        x: number;
+        y: number;
+        active: boolean;
+    };
+    seed: number;
+    reducedMotion: boolean;
+    productSide: ProductSide;
+    productX: number;
+    productY: number;
+    stageTilt: number;
+    cameraDistance: number;
+    zoomAmount: number;
+    parallaxStrength: number;
+    dragInertia: number;
+    productModel: string;
+    productScale: number;
+    modelLift: number;
+    turntableSpeed: number;
+    useGlbMaterials: boolean;
+    productColor: string;
+    productMetallic: number;
+    productRoughness: number;
+    discColor: string;
+    discRadius: number;
+    discThickness: number;
+    discMetallic: number;
+    discRoughness: number;
+    discRimColor: string;
+    rimGlow: number;
+    floorColor: string;
+    environmentImage: string;
+    envIntensity: number;
+    exposure: number;
+    keyColor: string;
+    keyIntensity: number;
+    fillColor: string;
+    fillIntensity: number;
+    bgTopColor: string;
+    bgBottomColor: string;
+}
+export default function TurntableStage(props: StageProps): import("react/jsx-runtime").JSX.Element;
+export {};

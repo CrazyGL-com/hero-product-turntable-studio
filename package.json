@@ -1,0 +1,66 @@
+{
+	"name": "@crazygl/hero-product-turntable-studio",
+	"version": "0.1.1",
+	"description": "Product Turntable Studio — A 3D product model rotates on a premium polished turntable disc beside the hero copy. Studio HDRI lighting, warm key and cool fill softboxes, drag to free-spin, and pointer hover-zoom — a… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.184.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/product-turntable-studio",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-product-turntable-studio.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"3d",
+		"product",
+		"turntable",
+		"pbr",
+		"hdri",
+		"premium",
+		"three",
+		"product-turntable-studio",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-product-turntable-studio/issues"
+	}
+}

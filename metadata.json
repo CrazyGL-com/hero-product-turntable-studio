@@ -1,0 +1,476 @@
+{
+	"name": "Product Turntable Studio",
+	"slug": "product-turntable-studio",
+	"version": 1,
+	"description": "A 3D product model rotates on a premium polished turntable disc beside the hero copy. Studio HDRI lighting, warm key and cool fill softboxes, drag to free-spin, and pointer hover-zoom \u2014 a high-end product launch in code.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"3d",
+		"product",
+		"turntable",
+		"pbr",
+		"hdri",
+		"premium",
+		"three"
+	],
+	"category": "Product",
+	"featured": false,
+	"poster": "/images/heroes/product-turntable-studio.png",
+	"install": {
+		"package": "@crazygl/hero-product-turntable-studio"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1080,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsTransparency": false,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Shot in the studio.\nSpun in your browser.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A premium turntable and real studio light. Drop in your product GLB and let it turn.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Studio lighting</h2><p>HDRI image-based light plus warm key and cool fill softboxes.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Drag to spin</h2><p>Press and drag the product to free-spin it with inertia.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Spin up your launch.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Layout",
+				"fields": [
+					{
+						"id": "productSide",
+						"label": "Turntable side",
+						"type": "select",
+						"default": "right",
+						"description": "Which side of the frame the turntable sits on. Place the copy on the opposite side.",
+						"options": [
+							{
+								"label": "Right (copy left)",
+								"value": "right"
+							},
+							{
+								"label": "Left (copy right)",
+								"value": "left"
+							},
+							{
+								"label": "Centred (copy overlay)",
+								"value": "center"
+							}
+						]
+					},
+					{
+						"id": "productX",
+						"label": "Horizontal position",
+						"type": "slider",
+						"default": -0.15,
+						"min": -2.5,
+						"max": 2.5,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Fine offset on top of the Turntable-side preset. Push the product further toward an edge to free up room for the heading."
+					},
+					{
+						"id": "productY",
+						"label": "Vertical position",
+						"type": "slider",
+						"default": 0,
+						"min": -1.5,
+						"max": 1.5,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Lift (+) or drop (-) the whole turntable within the frame."
+					}
+				]
+			},
+			{
+				"label": "Camera",
+				"fields": [
+					{
+						"id": "stageTilt",
+						"label": "Stage tilt",
+						"type": "slider",
+						"default": 0.14,
+						"min": -0.3,
+						"max": 0.7,
+						"step": 0.01,
+						"description": "Tilts the turntable+product subject on its X axis (camera and bg stay level). Higher shows more of the disc top."
+					},
+					{
+						"id": "cameraDistance",
+						"label": "Camera distance",
+						"type": "slider",
+						"default": 3.5,
+						"min": 1.8,
+						"max": 7,
+						"step": 0.05,
+						"description": "Resting distance of the camera from the scene origin. Hover-zoom dollies in from here."
+					},
+					{
+						"id": "zoomAmount",
+						"label": "Hover zoom",
+						"type": "slider",
+						"default": 0.4,
+						"min": 0,
+						"max": 1,
+						"step": 0.02,
+						"description": "How much the camera dollies in as the pointer nears the product. 0 disables; 0.4 is a subtle premium push."
+					},
+					{
+						"id": "parallaxStrength",
+						"label": "Pointer parallax",
+						"type": "slider",
+						"default": 0.55,
+						"min": 0,
+						"max": 1,
+						"step": 0.02,
+						"description": "How much the camera orbits in response to the cursor. 0 freezes it."
+					},
+					{
+						"id": "dragInertia",
+						"label": "Drag inertia",
+						"type": "slider",
+						"default": 0.25,
+						"min": 0,
+						"max": 0.35,
+						"step": 0.01,
+						"description": "Press and drag horizontally to spin the product. Higher = the spin coasts longer after release."
+					}
+				]
+			},
+			{
+				"label": "Product",
+				"fields": [
+					{
+						"id": "productModel",
+						"label": "Product Model (GLB/GLTF)",
+						"type": "media",
+						"default": "https://crazygl.com/samples/camera.glb",
+						"description": "Drop in any GLB or GLTF. Auto-fitted and centred on the turntable."
+					},
+					{
+						"id": "productScale",
+						"label": "Product size",
+						"type": "slider",
+						"default": 1,
+						"min": 0.4,
+						"max": 2.2,
+						"step": 0.05,
+						"description": "Multiplier on the auto-fit. 1.0 sits nicely on the disc."
+					},
+					{
+						"id": "modelLift",
+						"label": "Model lift",
+						"type": "slider",
+						"default": 0.02,
+						"min": -0.3,
+						"max": 0.6,
+						"step": 0.01,
+						"description": "Vertical offset above the disc. A small positive value reads as a gentle float above the platform."
+					},
+					{
+						"id": "turntableSpeed",
+						"label": "Turntable speed",
+						"type": "slider",
+						"default": 0.22,
+						"min": 0,
+						"max": 1.2,
+						"step": 0.01,
+						"description": "Y-rotation in radians/s. 0.22 \u2248 one slow revolution every ~28 s. Pauses under reduced-motion."
+					},
+					{
+						"id": "useGlbMaterials",
+						"label": "Keep model materials",
+						"type": "toggle",
+						"default": true,
+						"description": "ON preserves the GLB's authored PBR. Turn off to override with the colour / metallic / roughness controls below."
+					},
+					{
+						"id": "productColor",
+						"label": "Product colour",
+						"type": "color",
+						"default": "#c9ccd2",
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					},
+					{
+						"id": "productMetallic",
+						"label": "Product metallic",
+						"type": "slider",
+						"default": 0.9,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					},
+					{
+						"id": "productRoughness",
+						"label": "Product roughness",
+						"type": "slider",
+						"default": 0.25,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					}
+				]
+			},
+			{
+				"label": "Turntable",
+				"fields": [
+					{
+						"id": "discColor",
+						"label": "Disc colour",
+						"type": "color",
+						"default": "#1b1e28",
+						"description": "The turntable platform. A dark, slightly cool tone reads cinematic."
+					},
+					{
+						"id": "discRadius",
+						"label": "Disc radius",
+						"type": "slider",
+						"default": 0.95,
+						"min": 0.4,
+						"max": 1.8,
+						"step": 0.05
+					},
+					{
+						"id": "discThickness",
+						"label": "Disc thickness",
+						"type": "slider",
+						"default": 0.07,
+						"min": 0.02,
+						"max": 0.4,
+						"step": 0.01
+					},
+					{
+						"id": "discMetallic",
+						"label": "Disc metallic",
+						"type": "slider",
+						"default": 0.85,
+						"min": 0,
+						"max": 1,
+						"step": 0.05
+					},
+					{
+						"id": "discRoughness",
+						"label": "Disc roughness",
+						"type": "slider",
+						"default": 0.18,
+						"min": 0,
+						"max": 1,
+						"step": 0.05
+					},
+					{
+						"id": "discRimColor",
+						"label": "Disc rim glow",
+						"type": "color",
+						"default": "#5b8cff",
+						"description": "Soft emissive ring around the platform edge \u2014 sells the premium-launch feel."
+					},
+					{
+						"id": "rimGlow",
+						"label": "Rim glow intensity",
+						"type": "slider",
+						"default": 0.85,
+						"min": 0,
+						"max": 2,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Floor",
+				"fields": [
+					{
+						"id": "floorColor",
+						"label": "Floor colour",
+						"type": "color",
+						"default": "#0e1018",
+						"description": "Base tone of the matte studio floor beneath the turntable."
+					}
+				]
+			},
+			{
+				"label": "Lighting",
+				"fields": [
+					{
+						"id": "environmentImage",
+						"label": "Studio HDRI / equirect",
+						"type": "media",
+						"default": "",
+						"description": "Optional equirectangular (2:1) image for IBL reflections. Leave blank to use the built-in true-HDR studio environment (punchy pin-point speculars on metal)."
+					},
+					{
+						"id": "envIntensity",
+						"label": "Env intensity",
+						"type": "slider",
+						"default": 1.35,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "exposure",
+						"label": "Exposure",
+						"type": "slider",
+						"default": 1.05,
+						"min": 0.3,
+						"max": 2.2,
+						"step": 0.05
+					},
+					{
+						"id": "keyColor",
+						"label": "Key light",
+						"type": "color",
+						"default": "#fff1dc",
+						"description": "Warm front-left softbox \u2014 the main rectangular streak on metal."
+					},
+					{
+						"id": "keyIntensity",
+						"label": "Key intensity",
+						"type": "slider",
+						"default": 2.5,
+						"min": 0,
+						"max": 5,
+						"step": 0.05
+					},
+					{
+						"id": "fillColor",
+						"label": "Fill light",
+						"type": "color",
+						"default": "#9fb8ff",
+						"description": "Cool back-right rim/fill so the silhouette separates from the bg."
+					},
+					{
+						"id": "fillIntensity",
+						"label": "Fill intensity",
+						"type": "slider",
+						"default": 0.7,
+						"min": 0,
+						"max": 4,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Background",
+				"fields": [
+					{
+						"id": "bgTopColor",
+						"label": "BG top",
+						"type": "color",
+						"default": "#1a1e2b"
+					},
+					{
+						"id": "bgBottomColor",
+						"label": "BG bottom",
+						"type": "color",
+						"default": "#05060a"
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
